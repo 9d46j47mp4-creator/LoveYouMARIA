@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: loveyoumaria-webapp
+    runtime: static
+    staticPublishPath: .
+  - type: worker
+    name: loveyoumaria-telegram-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBAPP_URL
+        sync: false
